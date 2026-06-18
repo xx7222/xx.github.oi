@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 好物分享 - 发现生活之美</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#10B981',
+                        sage: '#34D399',
+                        cream: '#F8FAFC',
+                        soft: '#F1F5F9',
+                        warm: '#FEF3C7',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-soft': 'bounceSoft 2s infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        bounceSoft: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .shadow-soft {
+                box-shadow: 0 4px 20px rgba(16, 185, 129, 0.08);
+            }
+            .shadow-hover {
+                box-shadow: 0 10px 40px rgba(16, 185, 129, 0.12);
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream min-h-screen font-sans">
+    <!-- 导航栏 -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-mint to-sage flex items-center justify-center">
+                        <i class="fa fa-leaf text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-800">好物志</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#" class="text-gray-600 hover:text-mint transition-colors font-medium">首页</a>
+                    <a href="#" class="text-gray-600 hover:text-mint transition-colors font-medium">好物榜单</a>
+                    <a href="#" class="text-gray-600 hover:text-mint transition-colors font-medium">测评</a>
+                    <a href="#" class="text-gray-600 hover:text-mint transition-colors font-medium">关于</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="p-2 rounded-xl hover:bg-soft transition-colors text-gray-500">
+                        <i class="fa fa-search text-lg"></i>
+                    </button>
+                    <button class="p-2 rounded-xl hover:bg-soft transition-colors text-gray-500">
+                        <i class="fa fa-bookmark-o text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mint/10 text-mint text-sm font-medium mb-6">
+                    <i class="fa fa-sparkles"></i>
+                    <span>用心分享每一件好物</span>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-6 leading-tight text-balance">
+                    发现生活中
+                    <span class="text-mint">小而美的</span>
+                    惊喜
+                </h1>
+                <p class="text-xl text-gray-500 mb-10 leading-relaxed text-balance">
+                    精心筛选，真实测评。从家居到数码，从美妆到美食，
+                    <br>只为给你最有温度的好物推荐。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="px-8 py-4 rounded-2xl bg-mint text-white font-semibold shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300">
+                        <i class="fa fa-compass mr-2"></i>开始探索
+                    </button>
+                    <button class="px-8 py-4 rounded-2xl bg-white text-gray-700 font-semibold border border-gray-200 hover:border-mint hover:text-mint transition-all duration-300">
+                        <i class="fa fa-list-ul mr-2"></i>查看榜单
+                    </button>
+                </div>
+            </div>
+
+            <!-- 数据统计 -->
+            <div class="grid grid-cols-3 gap-8 mt-20 max-w-2xl mx-auto">
+                <div class="text-center p-6 rounded-3xl bg-white shadow-soft">
+                    <div class="text-3xl font-bold text-mint mb-1">365</div>
+                    <div class="text-gray-500 text-sm">每日更新</div>
+                </div>
+                <div class="text-center p-6 rounded-3xl bg-white shadow-soft">
+                    <div class="text-3xl font-bold text-mint mb-1">50,000+</div>
+                    <div class="text-gray-500 text-sm">真实测评</div>
+                </div>
+                <div class="text-center p-6 rounded-3xl bg-white shadow-soft">
+                    <div class="text-3xl font-bold text-mint mb-1">98%</div>
+                    <div class="text-gray-500 text-sm">好评推荐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类导航 -->
+    <section class="py-12 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold text-gray-800">好物分类</h2>
+                <a href="#" class="text-mint hover:underline font-medium">
+                    全部分类 <i class="fa fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <button class="group p-6 rounded-3xl bg-white shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-laptop text-blue-500 text-xl"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">数码科技</span>
+                    <div class="text-gray-400 text-xs mt-1">128 件</div>
+                </button>
+                <button class="group p-6 rounded-3xl bg-white shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-flask text-pink-500 text-xl"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">美妆护肤</span>
+                    <div class="text-gray-400 text-xs mt-1">96 件</div>
+                </button>
+                <button class="group p-6 rounded-3xl bg-white shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-home text-amber-500 text-xl"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">家居生活</span>
+                    <div class="text-gray-400 text-xs mt-1">85 件</div>
+                </button>
+                <button class="group p-6 rounded-3xl bg-white shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-cutlery text-orange-500 text-xl"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">美食零食</span>
+                    <div class="text-gray-400 text-xs mt-1">72 件</div>
+                </button>
+                <button class="group p-6 rounded-3xl bg-white shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-shopping-bag text-purple-500 text-xl"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">时尚穿搭</span>
+                    <div class="text-gray-400 text-xs mt-1">110 件</div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精选好物 -->
+    <section class="py-12 px-6 bg-soft">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-1">本月精选</h2>
+                    <p class="text-gray-500">编辑团队亲测推荐</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="px-4 py-2 rounded-xl bg-mint text-white text-sm font-medium">全部</button>
+                    <button class="px-4 py-2 rounded-xl bg-white text-gray-600 text-sm font-medium hover:bg-mint/10 transition-colors">热门</button>
+                    <button class="px-4 py-2 rounded-xl bg-white text-gray-600 text-sm font-medium hover:bg-mint/10 transition-colors">新品</button>
+                    <button class="px-4 py-2 rounded-xl bg-white text-gray-600 text-sm font-medium hover:bg-mint/10 transition-colors">性价比</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 好物卡片 1 -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300">
+                    <div class="relative h-56 bg-gradient-to-br from-blue-100 to-blue-50 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa fa-headphones text-blue-200 text-8xl group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-mint text-white text-xs font-medium">
+                                Editor's Pick
+                            </span>
+                        </div>
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="fa fa-heart-o"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 text-xs">数码</span>
+                            <span class="px-2 py-1 rounded-lg bg-green-50 text-green-600 text-xs">热销</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 group-hover:text-mint transition-colors">
+                            静谧之境 主动降噪耳机
+                        </h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">
+                            40dB深度降噪，Hi-Res认证音质，30小时续航，通勤必备神器
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-mint">¥799</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">¥1199</span>
+                            </div>
+                            <div class="flex items-center text-amber-400 text-sm">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                                <span class="text-gray-500 ml-1">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 好物卡片 2 -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300">
+                    <div class="relative h-56 bg-gradient-to-br from-pink-100 to-pink-50 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa fa-spa text-pink-200 text-8xl group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-medium">
+                                人气TOP1
+                            </span>
+                        </div>
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-red-500">
+                            <i class="fa fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-1 rounded-lg bg-pink-50 text-pink-600 text-xs">护肤</span>
+                            <span class="px-2 py-1 rounded-lg bg-amber-50 text-amber-600 text-xs">明星同款</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 group-hover:text-mint transition-colors">
+                            时光焕颜 修护精华液
+                        </h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">
+                            玻色因+胜肽双抗配方，28天淡化细纹，肌肤紧致有光泽
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-mint">¥458</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">¥698</span>
+                            </div>
+                            <div class="flex items-center text-amber-400 text-sm">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <span class="text-gray-500 ml-1">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 好物卡片 3 -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300">
+                    <div class="relative h-56 bg-gradient-to-br from-amber-100 to-amber-50 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa fa-coffee text-amber-200 text-8xl group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-medium">
+                                性价比之王
+                            </span>
+                        </div>
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="fa fa-heart-o"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-1 rounded-lg bg-amber-50 text-amber-600 text-xs">家居</span>
+                            <span class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 text-xs">黑科技</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 group-hover:text-mint transition-colors">
+                            智能温控 随行保温杯
+                        </h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">
+                            APP精准控温，316医用级不锈钢，24小时锁温，健康饮水新体验
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-mint">¥199</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">¥299</span>
+                            </div>
+                            <div class="flex items-center text-amber-400 text-sm">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-o"></i>
+                                <span class="text-gray-500 ml-1">4.3</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 好物卡片 4 -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300">
+                    <div class="relative h-56 bg-gradient-to-br from-green-100 to-green-50 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa fa-leaf text-green-200 text-8xl group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-medium">
+                                天然有机
+                            </span>
+                        </div>
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="fa fa-heart-o"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-xs">香薰</span>
+                            <span class="px-2 py-1 rounded-lg bg-violet-50 text-violet-600 text-xs">送礼佳选</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 group-hover:text-mint transition-colors">
+                            森林秘境 植物精油香薰
+                        </h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">
+                            100%天然植物萃取，舒缓安神，营造居家疗愈氛围
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-mint">¥168</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">¥258</span>
+                            </div>
+                            <div class="flex items-center text-amber-400 text-sm">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <span class="text-gray-500 ml-1">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 好物卡片 5 -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300">
+                    <div class="relative h-56 bg-gradient-to-br from-violet-100 to-violet-50 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa fa-keyboard-o text-violet-200 text-8xl group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-violet-500 text-white text-xs font-medium">
+                                电竞必备
+                            </span>
+                        </div>
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="fa fa-heart-o"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-1 rounded-lg bg-violet-50 text-violet-600 text-xs">数码</span>
+                            <span class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs">游戏</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 group-hover:text-mint transition-colors">
+                            极光RGB 机械键盘
+                        </h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">
+                            Cherry MX轴体，全键无冲，1680万色RGB，铝合金机身
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-mint">¥399</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">¥529</span>
+                            </div>
+                            <div class="flex items-center text-amber-400 text-sm">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                                <span class="text-gray-500 ml-1">4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 好物卡片 6 -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300">
+                    <div class="relative h-56 bg-gradient-to-br from-orange-100 to-orange-50 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa fa-camera text-orange-200 text-8xl group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-orange-500 text-white text-xs font-medium">
+                                复古风
+                            </span>
+                        </div>
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="fa fa-heart-o"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-1 rounded-lg bg-orange-50 text-orange-600 text-xs">数码</span>
+                            <span class="px-2 py-1 rounded-lg bg-cyan-50 text-cyan-600 text-xs">文艺</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 group-hover:text-mint transition-colors">
+                            复古一次成像相机
+                        </h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">
+                            即拍即得，复古滤镜，自动曝光，记录每一个珍贵瞬间
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-mint">¥699</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">¥899</span>
+                            </div>
+                            <div class="flex items-center text-amber-400 text-sm">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-o"></i>
+                                <span class="text-gray-500 ml-1">4.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="px-8 py-4 rounded-2xl bg-white text-mint font-semibold border-2 border-mint hover:bg-mint hover:text-white transition-all duration-300">
+                    加载更多好物 <i class="fa fa-refresh ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 订阅区域 -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gradient-to-r from-mint to-sage rounded-3xl p-10 md:p-14 text-center text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-4">不错过任何一件好物</h2>
+                    <p class="text-white/80 mb-8 max-w-xl mx-auto">
+                        订阅我们的精选周报，每周为你推送最值得入手的好物清单
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                        <input type="email" placeholder="输入你的邮箱" class="flex-1 px-6 py-4 rounded-2xl text-gray-800 outline-none focus:ring-4 focus:ring-white/30">
+                        <button class="px-8 py-4 rounded-2xl bg-white text-mint font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap">
+                            立即订阅
+                        </button>
+                    </div>
+                    <p class="text-white/60 text-sm mt-4">🔒 我们承诺保护你的隐私，绝不发送垃圾邮件</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-12 px-6 border-t border-gray-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-mint to-sage flex items-center justify-center">
+                        <i class="fa fa-leaf text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-800">好物志</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-10 h-10 rounded-xl bg-soft flex items-center justify-center text-gray-500 hover:text-mint hover:bg-mint/10 transition-all">
+                        <i class="fa fa-weibo"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-soft flex items-center justify-center text-gray-500 hover:text-mint hover:bg-mint/10 transition-all">
+                        <i class="fa fa-wechat"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-soft flex items-center justify-center text-gray-500 hover:text-mint hover:bg-mint/10 transition-all">
+                        <i class="fa fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-soft flex items-center justify-center text-gray-500 hover:text-mint hover:bg-mint/10 transition-all">
+                        <i class="fa fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center text-gray-400 text-sm mt-10">
+                © 2024 好物志 · 发现生活中那些小而美的惊喜
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 收藏功能
+        document.querySelectorAll('.fa-heart-o, .fa-heart').forEach(icon => {
+            icon.parentElement.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (icon.classList.contains('fa-heart-o')) {
+                    icon.classList.remove('fa-heart-o');
+                    icon.classList.add('fa-heart');
+                    icon.style.color = '#ef4444';
+                } else {
+                    icon.classList.remove('fa-heart');
+                    icon.classList.add('fa-heart-o');
+                    icon.style.color = '';
+                }
+            });
+        });
+
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('article').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.5s ease-out ${index * 0.1}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
